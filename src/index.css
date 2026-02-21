@@ -1,13 +1,289 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Общие стили */
+
+body.preload * {
+  animation-duration: 0s !important;
+  transition: none !important;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Скрываем контент до загрузки */
+body:not(.loaded) .hero,
+body:not(.loaded) section {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Фон сразу черный */
+html, body {
+  background: #000000;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Предотвращаем скролл до загрузки */
+body.preload {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* index.css */
+.low-performance-mode * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.low-performance-mode .motion-div {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Отключаем сложные эффекты при потере фокуса */
+.tab-inactive .light-pillar-container,
+.tab-inactive canvas {
+  animation-play-state: paused !important;
+}
+
+/* Упрощаем анимации для слабых устройств */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+
+/* Базовая анимация fade-in */
+.fade-in {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition: all 1s ease-out;
+}
+
+/* Все секции начинаются невидимыми и немного смещенными вниз */
+.hero-left,
+.hero-right,
+.about,
+.services,
+.contacts,
+.footer {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero {
+  position: relative;
+  height: 920px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* название компании */
+.hero-brand {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 40px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  opacity: 0.85;
+  color: #ffffff;
+}
+
+/* центральный контент */
+.hero-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 600px;
+  color: #ffffff;
+}
+
+.hero-center h1 {
+  font-size: 48px;
+  margin-bottom: 16px;
+  color: #ffffff;
+}
+
+.hero-center p {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 32px;
+  color: #ffffff;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+/* диск */
+.hero-right {
+  position: absolute;
+  right: 5%;
+  bottom: 50px;
+  width: 420px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* fade-in всего hero */
+.fade-in {
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-outline {
+  position: relative;
+  padding: 18px 44px;          /* больше воздуха */
+  font-size: 15px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 999px;        /* овальные */
+
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.35s ease;
+  z-index: 1;
+}
+
+/* слой заливки */
+.btn-outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+
+.btn-outline:hover::before {
+  transform: scaleX(1);
+}
+
+.btn-outline:hover {
+  color: #1d8b42;
+}
+
+.btn-outline:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(41, 255, 162, 0.5);
+}
+
+
+/* все элементы секций изначально скрыты */
+.hero-left,
+.hero-right,
+.about,
+.services,
+.contacts,
+.footer {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+
+
+.about-section {
+  background-color: #111; /* темный фон */
+  color: #fff;
+  padding: 5rem 2rem;
+}
+
+.about-text {
+  max-width: 900px;
+  margin: 0 auto 4rem auto;
+  text-align: center;
+}
+
+.about-text h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* ScrollStack карточки */
+.scroll-stack-card {
+  background-color: #1e1e1e;
+  color: #fff;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.scroll-stack-card:hover {
+  background-color: #29ffa2;
+  color: #111;
+}
+
+
+/* Contacts */
+.contacts {
+  padding: 80px;
+  background-color: #ffffff;
+}
+
+.contacts h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Footer */
+.footer {
+  padding: 40px;
+  text-align: center;
+  background-color: #222;
+  color: white;
 }
